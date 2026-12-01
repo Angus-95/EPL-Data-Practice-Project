@@ -173,10 +173,13 @@ FROM true_attendance
 Three patterns of inconsistency were found:
 
 1. **Name Changes**
+   
    Certain stadiums underwent name changes due to sponsorship reasons. For consistency, these names were changed to the most recent name used in the dataset.
 2. **Punctuation inconsistencies**
+   
    E.g. "St Mary's Stadium" vs "St. Mary's Stadium".
 3. **Name Length Discrepancies**
+   
    Stadiums commonly known by shortened names were present in the dataset with both their shortform and longform names used.
 
 These issues were resolved as below.
