@@ -182,7 +182,7 @@ Three patterns of inconsistency were found:
    
    Stadiums commonly known by shortened names were present in the dataset with both their shortform and longform names used.
 
-These issues were resolved as below.
+A total of 17 distinct stadium names were updated as below.
 
 | Old Name                                | Issue         | New Name                     |
 |-----------------------------------------|---------------|------------------------------|
