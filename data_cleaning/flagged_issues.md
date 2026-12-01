@@ -166,7 +166,7 @@ ORDER BY GROUPING(e.season) ASC, e.season ASC;
 Venue names were also checked for validity.
 
 ```
-SELECT DISTINCE venue
+SELECT DISTINCT venue
 FROM true_attendance
 ```
 
