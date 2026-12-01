@@ -161,4 +161,84 @@ ORDER BY GROUPING(e.season) ASC, e.season ASC;
   ```
   
   
+# Stadium Names
 
+Venue names were also checked for validity.
+
+```
+SELECT DISTINCE venue
+FROM true_attendance
+```
+
+Three patterns of inconsistency were found:
+
+1. **Name Changes**
+   Certain stadiums underwent name changes due to sponsorship reasons. For consistency, these names were changed to the most recent name used in the dataset.
+2. **Punctuation inconsistencies**
+   E.g. "St Mary's Stadium" vs "St. Mary's Stadium".
+3. **Name Length Discrepancies**
+   Stadiums commonly known by shortened names were present in the dataset with both their shortform and longform names used.
+
+These issues were resolved as below.
+
+| Old Name                                | Issue         | New Name                     |
+|-----------------------------------------|---------------|------------------------------|
+| Pride Park Stadium                      | Longform Name | Pride Park                   |
+| Portman Road Stadium                    | Longform Name | Portman Road                 |
+| Sports Direct Arena                     | Name Change   | St. James' Park              |
+| St James' Park                          | Punctuation   | St. James' Park              |
+| Macron Stadium                          | Name Change   | Toughsheet Community Stadium |
+| The Friends Provident St Mary's Stadium | Name Change   | St. Mary's Stadium           |
+| St Mary's Stadium                       | Punctuation   | St. Mary's Stadium           |
+| St Andrews                              | Punctuation   | St. Andrew's Stadium         |
+| St. Andrew's Trillion Trophy Stadium    | Name Change   | St. Andrew's Stadium         |
+| Kiyan Prince Foundation Stadium         | Name Change   | Loftus Road                  |
+| Loftus Road Stadium                     | Longform Name | Loftus Road                  |
+| Molineux Stadium                        | Longform Name | Molineux                     |
+| Vicarage Road Stadium                   | Longform Name | Vicarage Road                |
+| Kingston Communications Stadium         | Longform Name | KCOM Stadium                 |
+| Britannia Stadium                       | Name Change   | bet365 Stadium               |
+| The American Express Community Stadium  | Longform Name | The American Express Stadium |
+| Brentford Community Stadium             | Name Change   | Gtech Community Stadium      |
+
+```
+UPDATE true_attendance
+SET venue = CASE
+WHEN venue = "Pride Park Stadium" THEN "Pride Park"
+WHEN venue = "Portman Road Stadium" THEN "Portman Road"
+WHEN venue = "Sports Direct Arena" THEN "St. James' Park"
+WHEN venue = "St James' Park" THEN "St. James' Park"
+WHEN venue = "Macron Stadium" THEN "Toughsheet Community Stadium"
+WHEN venue = "The Friends Provident St Mary's Stadium" THEN "St. Mary's Stadium"
+WHEN venue = "St Mary's Stadium" THEN "St. Mary's Stadium"
+WHEN venue = "St Andrews" THEN "St. Andrew's Stadium"
+WHEN venue = "St. Andrew's Trillion Trophy Stadium" THEN "St. Andrew's Stadium"
+WHEN venue = "Kiyan Prince Foundation Stadium" THEN "Loftus Road"
+WHEN venue = "Loftus Road Stadium" THEN "Loftus Road"
+WHEN venue = "Molineux Stadium" THEN "Molineux"
+WHEN venue = "Vicarage Road Stadium" THEN "Vicarage Road"
+WHEN venue = "Kingston Communications Stadium" THEN "KCOM Stadium"
+WHEN venue = "Britannia Stadium" THEN "bet365 Stadium"
+WHEN venue = "The American Express Community Stadium" THEN "The American Express Stadium"
+WHEN venue = "Brentford Community Stadium" THEN "Gtech Community Stadium"
+ELSE venue
+END
+WHERE venue IN (
+    "Pride Park Stadium",
+    "Portman Road Stadium",
+    "Sports Direct Arena",
+    "St James' Park",
+    "Macron Stadium",
+    "The Friends Provident St Mary's Stadium",
+    "St Mary's Stadium",
+    "St Andrews",
+    "St. Andrew's Trillion Trophy Stadium",
+    "Kiyan Prince Foundation Stadium",
+    "Loftus Road Stadium",
+    "Molineux Stadium",
+    "Vicarage Road Stadium",
+    "Kingston Communications Stadium",
+    "Britannia Stadium",
+    "The American Express Community Stadium",
+    "Brentford Community Stadium");
+```
