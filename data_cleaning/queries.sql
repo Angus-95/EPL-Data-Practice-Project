@@ -85,3 +85,15 @@ OR (attendance IS NULL AND season = "20/21");
 UPDATE true_attendance
 SET venue = REPLACE(venue, CHAR(13), '') -- CHAR(13) represents the carriage return character.
 WHERE venue LIKE CONCAT('%', CHAR(13), '%');
+
+-- Query 7: Create new table to hold stadiym capacity data
+
+CREATE TABLE IF NOT EXISTS stadiums(
+    initial_season VARCHAR(5),
+    team VARCHAR(100),
+    stadium_name VARCHAR(100),
+    capacity INT,
+    effective_from DATE,
+    effective_to DATE
+);
+
